@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # 60.60.1.0 is DN_CIDR, UE_IP need to be setted manually before scripts running
+  # 60.60.0.0 is UE_CIDR
+  libgtp5gnl-ran:
+    container_name: gtp5g_ran
+    build:
+      context: ./libgtp5gnl
+    command: bash -c "./scripts/docker_libgtp5gnl.sh ran"
+    volumes:
+      - ./result/lingtp5gnl/:/libgtp5gnl/result
+      - ./scripts/:/libgtp5gnl/scripts
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - NET_BROADCAST
+    networks:
+      up_net:
+        ipv4_address: 172.16.3.2
+  
+  libgtp5gnl-upf1:
+    container_name: gtp5g_upf1
+    build:
+      context: ./libgtp5gnl
+    command: bash -c "./scripts/docker_libgtp5gnl.sh aupf"
+    volumes:
+      - ./result/lingtp5gnl/:/libgtp5gnl/result
+      - ./scripts/:/libgtp5gnl/scripts
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - NET_BROADCAST
+    devices:
+      - "/dev/net/tun"
+    networks:
+      up_net:
+        ipv4_address: 172.16.3.212
+    depends_on:
+      - libgtp5gnl-ran
+
+networks:
+  up_net:
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.16.3.0/24
+    driver_opts:
+      com.docker.network.bridge.name: br-free5gc-up

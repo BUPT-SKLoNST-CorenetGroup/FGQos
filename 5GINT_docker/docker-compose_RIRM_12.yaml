@@ -1,0 +1,545 @@
+version: '3.8'
+
+services:
+  free5gc-upf1:
+    container_name: upf1
+    build:
+      context: ./nf_upf
+      args:
+        DEBUG_TOOLS: "false"
+    command: bash -c "./upf-iptables.sh && ./free5gc-upfd -f ../config/upfcfg.yaml"
+    volumes:
+      - ./config/RIRM_12/upfcfg/upfcfg1.yaml:/free5gc/config/upfcfg.yaml
+      - ./config/RIRM_12/upf-iptables.sh:/free5gc/free5gc-upfd/upf-iptables.sh
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.201
+      up_net:
+        ipv4_address: 172.16.3.201
+    ulimits:
+      msgqueue: -1
+
+
+  free5gc-upf2:
+    container_name: upf2
+    build:
+      context: ./nf_upf
+      args:
+        DEBUG_TOOLS: "false"
+    command: bash -c "./upf-iptables.sh && ./free5gc-upfd -f ../config/upfcfg.yaml"
+    volumes:
+      - ./config/RIRM_12/upfcfg/upfcfg2.yaml:/free5gc/config/upfcfg.yaml
+      - ./config/RIRM_12/upf-iptables.sh:/free5gc/free5gc-upfd/upf-iptables.sh
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.202
+      up_net:
+        ipv4_address: 172.16.3.202
+    ulimits:
+      msgqueue: -1
+  
+  free5gc-upf3:
+    container_name: upf3
+    build:
+      context: ./nf_upf
+      args:
+        DEBUG_TOOLS: "false"
+    command: bash -c "./upf-iptables.sh && ./free5gc-upfd -f ../config/upfcfg.yaml"
+    volumes:
+      - ./config/RIRM_12/upfcfg/upfcfg3.yaml:/free5gc/config/upfcfg.yaml
+      - ./config/RIRM_12/upf-iptables.sh:/free5gc/free5gc-upfd/upf-iptables.sh
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.203
+      up_net:
+        ipv4_address: 172.16.3.203
+    ulimits:
+      msgqueue: -1
+
+  free5gc-upf4:
+    container_name: upf4
+    build:
+      context: ./nf_upf
+      args:
+        DEBUG_TOOLS: "false"
+    command: bash -c "./upf-iptables.sh && ./free5gc-upfd -f ../config/upfcfg.yaml"
+    volumes:
+      - ./config/RIRM_12/upfcfg/upfcfg4.yaml:/free5gc/config/upfcfg.yaml
+      - ./config/RIRM_12/upf-iptables.sh:/free5gc/free5gc-upfd/upf-iptables.sh
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.204
+      up_net:
+        ipv4_address: 172.16.3.204
+    ulimits:
+      msgqueue: -1
+      
+  free5gc-upf5:
+    container_name: upf5
+    build:
+      context: ./nf_upf
+      args:
+        DEBUG_TOOLS: "false"
+    command: bash -c "./upf-iptables.sh && ./free5gc-upfd -f ../config/upfcfg.yaml"
+    volumes:
+      - ./config/RIRM_12/upfcfg/upfcfg5.yaml:/free5gc/config/upfcfg.yaml
+      - ./config/RIRM_12/upf-iptables.sh:/free5gc/free5gc-upfd/upf-iptables.sh
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.205
+      up_net:
+        ipv4_address: 172.16.3.205
+    ulimits:
+      msgqueue: -1
+      
+  free5gc-upf6:
+    container_name: upf6
+    build:
+      context: ./nf_upf
+      args:
+        DEBUG_TOOLS: "false"
+    command: bash -c "./upf-iptables.sh && ./free5gc-upfd -f ../config/upfcfg.yaml"
+    volumes:
+      - ./config/RIRM_12/upfcfg/upfcfg6.yaml:/free5gc/config/upfcfg.yaml
+      - ./config/RIRM_12/upf-iptables.sh:/free5gc/free5gc-upfd/upf-iptables.sh
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.206
+      up_net:
+        ipv4_address: 172.16.3.206
+    ulimits:
+      msgqueue: -1
+      
+  free5gc-upf7:
+    container_name: upf7
+    build:
+      context: ./nf_upf
+      args:
+        DEBUG_TOOLS: "false"
+    command: bash -c "./upf-iptables.sh && ./free5gc-upfd -f ../config/upfcfg.yaml"
+    volumes:
+      - ./config/RIRM_12/upfcfg/upfcfg7.yaml:/free5gc/config/upfcfg.yaml
+      - ./config/RIRM_12/upf-iptables.sh:/free5gc/free5gc-upfd/upf-iptables.sh
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.207
+      up_net:
+        ipv4_address: 172.16.3.207
+    ulimits:
+      msgqueue: -1
+      
+  free5gc-upf8:
+    container_name: upf8
+    build:
+      context: ./nf_upf
+      args:
+        DEBUG_TOOLS: "false"
+    command: bash -c "./upf-iptables.sh && ./free5gc-upfd -f ../config/upfcfg.yaml"
+    volumes:
+      - ./config/RIRM_12/upfcfg/upfcfg8.yaml:/free5gc/config/upfcfg.yaml
+      - ./config/RIRM_12/upf-iptables.sh:/free5gc/free5gc-upfd/upf-iptables.sh
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.208
+      up_net:
+        ipv4_address: 172.16.3.208
+    ulimits:
+      msgqueue: -1
+      
+  free5gc-upf9:
+    container_name: upf9
+    build:
+      context: ./nf_upf
+      args:
+        DEBUG_TOOLS: "false"
+    command: bash -c "./upf-iptables.sh && ./free5gc-upfd -f ../config/upfcfg.yaml"
+    volumes:
+      - ./config/RIRM_12/upfcfg/upfcfg9.yaml:/free5gc/config/upfcfg.yaml
+      - ./config/RIRM_12/upf-iptables.sh:/free5gc/free5gc-upfd/upf-iptables.sh
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.209
+      up_net:
+        ipv4_address: 172.16.3.209
+    ulimits:
+      msgqueue: -1
+      
+  free5gc-upf10:
+    container_name: upf10
+    build:
+      context: ./nf_upf
+      args:
+        DEBUG_TOOLS: "false"
+    command: bash -c "./upf-iptables.sh && ./free5gc-upfd -f ../config/upfcfg.yaml"
+    volumes:
+      - ./config/RIRM_12/upfcfg/upfcfg10.yaml:/free5gc/config/upfcfg.yaml
+      - ./config/RIRM_12/upf-iptables.sh:/free5gc/free5gc-upfd/upf-iptables.sh
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.210
+      up_net:
+        ipv4_address: 172.16.3.210
+    ulimits:
+      msgqueue: -1
+      
+  free5gc-upf11:
+    container_name: upf11
+    build:
+      context: ./nf_upf
+      args:
+        DEBUG_TOOLS: "false"
+    command: bash -c "./upf-iptables.sh && ./free5gc-upfd -f ../config/upfcfg.yaml"
+    volumes:
+      - ./config/RIRM_12/upfcfg/upfcfg11.yaml:/free5gc/config/upfcfg.yaml
+      - ./config/RIRM_12/upf-iptables.sh:/free5gc/free5gc-upfd/upf-iptables.sh
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.211
+      up_net:
+        ipv4_address: 172.16.3.211
+    ulimits:
+      msgqueue: -1
+      
+  free5gc-upf12:
+    container_name: upf12
+    build:
+      context: ./nf_upf
+      args:
+        DEBUG_TOOLS: "false"
+    command: bash -c "./upf-iptables.sh && ./free5gc-upfd -f ../config/upfcfg.yaml"
+    volumes:
+      - ./config/RIRM_12/upfcfg/upfcfg12.yaml:/free5gc/config/upfcfg.yaml
+      - ./config/RIRM_12/upf-iptables.sh:/free5gc/free5gc-upfd/upf-iptables.sh
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.212
+      up_net:
+        ipv4_address: 172.16.3.212
+    ulimits:
+      msgqueue: -1
+      
+  db:
+    container_name: mongodb
+    image: mongo
+    command: mongod --port 27017
+    expose:
+      - "27017"
+    volumes:
+      - dbdata:/data/db
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.100
+
+  free5gc-nrf:
+    container_name: nrf
+    build:
+      context: ./nf_nrf
+      args:
+        DEBUG_TOOLS: "false"
+    command: ./nrf -nrfcfg ../config/nrfcfg.yaml
+    expose:
+      - "8000"
+    volumes:
+      - ./config/RIRM_12/nrfcfg.yaml:/free5gc/config/nrfcfg.yaml
+    environment:
+      DB_URI: mongodb://db/free5gc
+      GIN_MODE: release
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.101
+    depends_on:
+      - db
+
+  free5gc-amf:
+    container_name: amf
+    build:
+      context: ./nf_amf
+      args:
+        DEBUG_TOOLS: "false"
+    command: ./amf -amfcfg ../config/amfcfg.yaml
+    expose:
+      - "8000"
+    volumes:
+      - ./config/RIRM_12/amfcfg.yaml:/free5gc/config/amfcfg.yaml
+    environment:
+      GIN_MODE: release
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.102
+      n2_net:
+        ipv4_address: 172.16.2.200
+    depends_on:
+      - free5gc-nrf
+
+  free5gc-ausf:
+    container_name: ausf
+    build:
+      context: ./nf_ausf
+      args:
+        DEBUG_TOOLS: "false"
+    command: ./ausf -ausfcfg ../config/ausfcfg.yaml
+    expose:
+      - "8000"
+    volumes:
+      - ./config/RIRM_12/ausfcfg.yaml:/free5gc/config/ausfcfg.yaml
+    environment:
+      GIN_MODE: release
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.103
+    depends_on:
+      - free5gc-nrf
+
+  free5gc-nssf:
+    container_name: nssf
+    build:
+      context: ./nf_nssf
+      args:
+        DEBUG_TOOLS: "false"
+    command: ./nssf -nssfcfg ../config/nssfcfg.yaml
+    expose:
+      - "8000"
+    volumes:
+      - ./config/RIRM_12/nssfcfg.yaml:/free5gc/config/nssfcfg.yaml
+    environment:
+      GIN_MODE: release
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.104
+    depends_on:
+      - free5gc-nrf
+
+  free5gc-pcf:
+    container_name: pcf
+    build:
+      context: ./nf_pcf
+      args:
+        DEBUG_TOOLS: "false"
+    command: ./pcf -pcfcfg ../config/pcfcfg.yaml
+    expose:
+      - "8000"
+    volumes:
+      - ./config/RIRM_12/pcfcfg.yaml:/free5gc/config/pcfcfg.yaml
+    environment:
+      GIN_MODE: release
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.105
+    depends_on:
+      - free5gc-nrf
+
+  free5gc-smf:
+    container_name: smf
+    build:
+      context: ./nf_smf
+      args:
+        DEBUG_TOOLS: "false"
+    command: ./smf -smfcfg ../config/smfcfg.yaml
+    expose:
+      - "8000"
+    volumes:
+      - ./config/RIRM_12/smfcfg.yaml:/free5gc/config/smfcfg.yaml
+      - ./config/RIRM_12/uerouting.yaml:/free5gc/config/uerouting.yaml
+    environment:
+      GIN_MODE: debug
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.106
+    depends_on:
+      - free5gc-nrf
+      - free5gc-upf1
+      - free5gc-upf2
+      - free5gc-upf3
+      - free5gc-upf4
+      - free5gc-upf5
+      - free5gc-upf6
+      - free5gc-upf7
+      - free5gc-upf8
+      - free5gc-upf9
+      - free5gc-upf10
+      - free5gc-upf11
+      - free5gc-upf12
+      - loadbalancer
+
+  free5gc-udm:
+    container_name: udm
+    build:
+      context: ./nf_udm
+      args:
+        DEBUG_TOOLS: "false"
+    command: ./udm -udmcfg ../config/udmcfg.yaml
+    expose:
+      - "8000"
+    volumes:
+      - ./config/RIRM_12/udmcfg.yaml:/free5gc/config/udmcfg.yaml
+    environment:
+      GIN_MODE: release
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.107
+    depends_on:
+      - db
+      - free5gc-nrf
+
+  free5gc-udr:
+    container_name: udr
+    build:
+      context: ./nf_udr
+      args:
+        DEBUG_TOOLS: "false"
+    command: ./udr -udrcfg ../config/udrcfg.yaml
+    expose:
+      - "8000"
+    volumes:
+      - ./config/RIRM_12/udrcfg.yaml:/free5gc/config/udrcfg.yaml
+    environment:
+      DB_URI: mongodb://db/free5gc
+      GIN_MODE: release
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.108
+    depends_on:
+      - db
+      - free5gc-nrf
+
+  free5gc-webui:
+    container_name: webui
+    build:
+      context: ./webui
+      args:
+        DEBUG_TOOLS: "false"
+    command: ./webui
+    volumes:
+      - ./config/RIRM_12/webuicfg.yaml:/free5gc/config/webuicfg.yaml
+    environment:
+      - GIN_MODE=release
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.109
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+
+  ueransim:
+    container_name: ueransim
+    build:
+      context: ./ueransim
+    command: ./nr-gnb -c ./config/gnbcfg.yaml
+    volumes:
+      - ./config/RIRM_12/gnbcfg.yaml:/ueransim/config/gnbcfg.yaml
+      - ./config/RIRM_12/uecfg.yaml:/ueransim/config/uecfg.yaml
+      - ./result/RIRM_12/ping_log:/ueransim/result/ping_log
+      - ./result/RIRM_12/iperf_log:/ueransim/result/iperf_log
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - "/dev/net/tun"
+    networks:
+      n2_net:
+        ipv4_address: 172.16.2.2
+      up_net:
+        ipv4_address: 172.16.3.2
+    depends_on:
+      - free5gc-amf
+      - free5gc-upf1
+      - free5gc-upf2
+      - free5gc-upf3
+      - free5gc-upf4
+      - free5gc-upf5
+      - free5gc-upf6
+      - free5gc-upf7
+      - free5gc-upf8
+      - free5gc-upf9
+      - free5gc-upf10
+      - free5gc-upf11
+      - free5gc-upf12
+      - loadbalancer
+  
+  loadbalancer:
+    container_name: loadbalancer
+    build:
+      context: ./loadbalancer
+    command: ./balancer -lbcfg ./config/lbcfg.conf
+    volumes:
+      - ./config/RIRM_12/lbcfg/lbcfg.conf:/loadbalancer/config/lbcfg.conf
+      - ./config/RIRM_12/lbcfg:/loadbalancer/config
+      - ./config/RIRM_12/lbcfg/support/TLS/loadbalancer.key:/loadbalancer/support/TLS/loadbalancer.key
+      - ./config/RIRM_12/lbcfg/support/TLS/loadbalancer.log:/loadbalancer/support/TLS/loadbalancer.log
+      - ./config/RIRM_12/lbcfg/support/TLS/loadbalancer.pem:/loadbalancer/support/TLS/loadbalancer.pem
+    expose:
+      - "2025"
+    networks:
+      n4_net:
+        ipv4_address: 172.16.4.120
+    depends_on:
+      - db
+
+networks:
+  n2_net:
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.16.2.0/24
+    driver_opts:
+      com.docker.network.bridge.name: br-free5gc-n2
+  up_net:
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.16.3.0/24
+    driver_opts:
+      com.docker.network.bridge.name: br-free5gc-up
+  n4_net:
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.16.4.0/24
+    driver_opts:
+      com.docker.network.bridge.name: br-free5gc-n4
+  n6_net:
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.16.6.0/24
+    driver_opts:
+      com.docker.network.bridge.name: br-free5gc-n6
+
+volumes:
+  dbdata:

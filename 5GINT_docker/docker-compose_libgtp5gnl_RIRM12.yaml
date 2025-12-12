@@ -1,0 +1,269 @@
+version: '3.8'
+
+services:
+  # 60.60.1.0 is DN_CIDR, UE_IP need to be setted manually before scripts running
+  # 60.60.0.0 is UE_CIDR
+  libgtp5gnl-ran:
+    container_name: ran
+    build:
+      context: ./libgtp5gnl
+    command: bash -c "./scripts/docker_libgtp5gnl.sh ran"
+    volumes:
+      - ./result/libgtp5gnl/:/libgtp5gnl/result
+      - ./scripts/:/libgtp5gnl/scripts
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - NET_BROADCAST
+    networks:
+      up_net:
+        ipv4_address: 172.16.3.2
+  
+  libgtp5gnl-upf1:
+    container_name: upf1
+    build:
+      context: ./libgtp5gnl
+    command: bash -c "./scripts/docker_libgtp5gnl.sh iupf"
+    volumes:
+      - ./result/libgtp5gnl/:/libgtp5gnl/result
+      - ./scripts/:/libgtp5gnl/scripts
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - NET_BROADCAST
+    devices:
+      - "/dev/net/tun"
+    networks:
+      up_net:
+        ipv4_address: 172.16.3.201
+    depends_on:
+      - libgtp5gnl-ran
+
+  libgtp5gnl-upf2:
+    container_name: upf2
+    build:
+      context: ./libgtp5gnl
+    command: bash -c "./scripts/docker_libgtp5gnl.sh iupf"
+    volumes:
+      - ./result/libgtp5gnl/:/libgtp5gnl/result
+      - ./scripts/:/libgtp5gnl/scripts
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - NET_BROADCAST
+    devices:
+      - "/dev/net/tun"
+    networks:
+      up_net:
+        ipv4_address: 172.16.3.202
+    depends_on:
+      - libgtp5gnl-ran
+
+  libgtp5gnl-upf3:
+    container_name: upf3
+    build:
+      context: ./libgtp5gnl
+    command: bash -c "./scripts/docker_libgtp5gnl.sh iupf"
+    volumes:
+      - ./result/libgtp5gnl/:/libgtp5gnl/result
+      - ./scripts/:/libgtp5gnl/scripts
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - NET_BROADCAST
+    devices:
+      - "/dev/net/tun"
+    networks:
+      up_net:
+        ipv4_address: 172.16.3.203
+    depends_on:
+      - libgtp5gnl-ran
+
+  libgtp5gnl-upf4:
+    container_name: upf4
+    build:
+      context: ./libgtp5gnl
+    command: bash -c "./scripts/docker_libgtp5gnl.sh iupf"
+    volumes:
+      - ./result/libgtp5gnl/:/libgtp5gnl/result
+      - ./scripts/:/libgtp5gnl/scripts
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - NET_BROADCAST
+    devices:
+      - "/dev/net/tun"
+    networks:
+      up_net:
+        ipv4_address: 172.16.3.204
+    depends_on:
+      - libgtp5gnl-ran
+
+  libgtp5gnl-upf5:
+    container_name: upf5
+    build:
+      context: ./libgtp5gnl
+    command: bash -c "./scripts/docker_libgtp5gnl.sh iupf"
+    volumes:
+      - ./result/libgtp5gnl/:/libgtp5gnl/result
+      - ./scripts/:/libgtp5gnl/scripts
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - NET_BROADCAST
+    devices:
+      - "/dev/net/tun"
+    networks:
+      up_net:
+        ipv4_address: 172.16.3.205
+    depends_on:
+      - libgtp5gnl-ran
+
+  libgtp5gnl-upf6:
+    container_name: upf6
+    build:
+      context: ./libgtp5gnl
+    command: bash -c "./scripts/docker_libgtp5gnl.sh iupf"
+    volumes:
+      - ./result/libgtp5gnl/:/libgtp5gnl/result
+      - ./scripts/:/libgtp5gnl/scripts
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - NET_BROADCAST
+    devices:
+      - "/dev/net/tun"
+    networks:
+      up_net:
+        ipv4_address: 172.16.3.206
+    depends_on:
+      - libgtp5gnl-ran
+
+  libgtp5gnl-upf7:
+    container_name: upf7
+    build:
+      context: ./libgtp5gnl
+    command: bash -c "./scripts/docker_libgtp5gnl.sh iupf"
+    volumes:
+      - ./result/libgtp5gnl/:/libgtp5gnl/result
+      - ./scripts/:/libgtp5gnl/scripts
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - NET_BROADCAST
+    devices:
+      - "/dev/net/tun"
+    networks:
+      up_net:
+        ipv4_address: 172.16.3.207
+    depends_on:
+      - libgtp5gnl-ran
+
+  libgtp5gnl-upf8:
+    container_name: upf8
+    build:
+      context: ./libgtp5gnl
+    command: bash -c "./scripts/docker_libgtp5gnl.sh iupf"
+    volumes:
+      - ./result/libgtp5gnl/:/libgtp5gnl/result
+      - ./scripts/:/libgtp5gnl/scripts
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - NET_BROADCAST
+    devices:
+      - "/dev/net/tun"
+    networks:
+      up_net:
+        ipv4_address: 172.16.3.208
+    depends_on:
+      - libgtp5gnl-ran
+
+  libgtp5gnl-upf9:
+    container_name: upf9
+    build:
+      context: ./libgtp5gnl
+    command: bash -c "./scripts/docker_libgtp5gnl.sh iupf"
+    volumes:
+      - ./result/libgtp5gnl/:/libgtp5gnl/result
+      - ./scripts/:/libgtp5gnl/scripts
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - NET_BROADCAST
+    devices:
+      - "/dev/net/tun"
+    networks:
+      up_net:
+        ipv4_address: 172.16.3.209
+    depends_on:
+      - libgtp5gnl-ran
+
+  libgtp5gnl-upf10:
+    container_name: upf10
+    build:
+      context: ./libgtp5gnl
+    command: bash -c "./scripts/docker_libgtp5gnl.sh iupf"
+    volumes:
+      - ./result/libgtp5gnl/:/libgtp5gnl/result
+      - ./scripts/:/libgtp5gnl/scripts
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - NET_BROADCAST
+    devices:
+      - "/dev/net/tun"
+    networks:
+      up_net:
+        ipv4_address: 172.16.3.210
+    depends_on:
+      - libgtp5gnl-ran
+
+  libgtp5gnl-upf11:
+    container_name: upf11
+    build:
+      context: ./libgtp5gnl
+    command: bash -c "./scripts/docker_libgtp5gnl.sh iupf"
+    volumes:
+      - ./result/libgtp5gnl/:/libgtp5gnl/result
+      - ./scripts/:/libgtp5gnl/scripts
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - NET_BROADCAST
+    devices:
+      - "/dev/net/tun"
+    networks:
+      up_net:
+        ipv4_address: 172.16.3.211
+    depends_on:
+      - libgtp5gnl-ran
+
+  libgtp5gnl-upf12:
+    container_name: upf12
+    build:
+      context: ./libgtp5gnl
+    command: bash -c "./scripts/docker_libgtp5gnl.sh aupf"
+    volumes:
+      - ./result/libgtp5gnl/:/libgtp5gnl/result
+      - ./scripts/:/libgtp5gnl/scripts
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - NET_BROADCAST
+    devices:
+      - "/dev/net/tun"
+    networks:
+      up_net:
+        ipv4_address: 172.16.3.212
+    depends_on:
+      - libgtp5gnl-ran
+
+networks:
+  up_net:
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.16.3.0/24
+    driver_opts:
+      com.docker.network.bridge.name: br-free5gc-up

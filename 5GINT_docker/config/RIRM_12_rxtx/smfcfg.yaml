@@ -1,0 +1,333 @@
+info:
+  version: 1.0.2
+  description: SMF initial local configuration
+
+configuration:
+  smfName: SMF # the name of this SMF
+  sbi: # Service-based interface information
+    scheme: http # the protocol for sbi (http or https)
+    registerIPv4: smf # IP used to register to NRF
+    bindingIPv4: smf  # IP used to bind the service
+    port: 8000 # Port used to bind the service
+    tls: # the local path of TLS key
+      key: free5gc/support/TLS/smf.key # SMF TLS Certificate
+      pem: free5gc/support/TLS/smf.pem # SMF TLS Private key
+  serviceNameList: # the SBI services provided by this SMF, refer to TS 29.502
+    - nsmf-pdusession # Nsmf_PDUSession service
+    - nsmf-event-exposure # Nsmf_EventExposure service
+    - nsmf-oam # OAM service
+  snssaiInfos: # the S-NSSAI (Single Network Slice Selection Assistance Information) list supported by this AMF
+    - sNssai: # S-NSSAI (Single Network Slice Selection Assistance Information)
+        sst: 1 # Slice/Service Type (uinteger, range: 0~255)
+        sd: 010203 # Slice Differentiator (3 bytes hex string, range: 000000~FFFFFF)
+      dnnInfos: # DNN information list
+        - dnn: internet # Data Network Name
+          dns: # the IP address of DNS
+            ipv4: 8.8.8.8
+  plmnList: # the list of PLMN IDs that this SMF belongs to (optional, remove this key when unnecessary)
+    - mcc: "208" # Mobile Country Code (3 digits string, digit: 0~9)
+      mnc: "93" # Mobile Network Code (2 or 3 digits string, digit: 0~9)
+  pfcp: # the IP address of N4 interface on this SMF (PFCP)
+    addr: smf
+  userplane_information: # list of userplane information
+    up_nodes: # information of userplane node (AN or UPF)
+      gNB: # the name of the node
+        type: AN # the type of the node (AN or UPF)
+
+      UPF1:  # the name of the node
+        type: UPF # the type of the node (AN or UPF)
+        node_id: 172.16.4.201 # the IP/FQDN of N4 interface on this UPF (PFCP)
+        sNssaiUpfInfos: # S-NSSAI information list for this UPF
+          - sNssai: # S-NSSAI (Single Network Slice Selection Assistance Information)
+              sst: 1 # Slice/Service Type (uinteger, range: 0~255)
+              sd: 010203 # Slice Differentiator (3 bytes hex string, range: 000000~FFFFFF)
+            dnnUpfInfoList: # DNN information list for this S-NSSAI
+              - dnn: internet
+        interfaces: # Interface list for this UPF
+          - interfaceType: N3 # the type of the interface (N3 or N9)
+            endpoints: # the IP address of this N3/N9 interface on this UPF
+              - 172.16.3.201
+            networkInstance: internet # Data Network Name (DNN)
+          - interfaceType: N9 # the type of the interface (N3 or N9)
+            endpoints: # the IP address of this N3/N9 interface on this UPF
+              - 172.16.3.201
+            networkInstance: internet # Data Network Name (DNN)
+
+      UPF2:
+        type: UPF
+        node_id: 172.16.4.202
+        sNssaiUpfInfos:
+          - sNssai:
+              sst: 1
+              sd: 010203
+            dnnUpfInfoList:
+              - dnn: internet
+        interfaces:
+          - interfaceType: N3
+            endpoints:
+              - 172.16.3.202
+            networkInstance: internet
+          - interfaceType: N9
+            endpoints:
+              - 172.16.3.202
+            networkInstance: internet
+            
+      UPF3:
+        type: UPF
+        node_id: 172.16.4.203
+        sNssaiUpfInfos:
+          - sNssai:
+              sst: 1
+              sd: 010203
+            dnnUpfInfoList:
+              - dnn: internet
+        interfaces:
+          - interfaceType: N3
+            endpoints:
+              - 172.16.3.203
+            networkInstance: internet
+          - interfaceType: N9
+            endpoints:
+              - 172.16.3.203
+            networkInstance: internet
+      UPF4:
+        type: UPF
+        node_id: 172.16.4.204
+        sNssaiUpfInfos:
+          - sNssai:
+              sst: 1
+              sd: 010203
+            dnnUpfInfoList:
+              - dnn: internet
+        interfaces:
+          - interfaceType: N3
+            endpoints:
+              - 172.16.3.204
+            networkInstance: internet
+          - interfaceType: N9
+            endpoints:
+              - 172.16.3.204
+            networkInstance: internet
+        
+      UPF5:
+        type: UPF
+        node_id: 172.16.4.205
+        sNssaiUpfInfos:
+          - sNssai:
+              sst: 1
+              sd: 010203
+            dnnUpfInfoList:
+              - dnn: internet
+        interfaces:
+          - interfaceType: N3
+            endpoints:
+              - 172.16.3.205
+            networkInstance: internet
+          - interfaceType: N9
+            endpoints:
+              - 172.16.3.205
+            networkInstance: internet
+
+      UPF6:
+        type: UPF
+        node_id: 172.16.4.206
+        sNssaiUpfInfos:
+          - sNssai:
+              sst: 1
+              sd: 010203
+            dnnUpfInfoList:
+              - dnn: internet
+        interfaces:
+          - interfaceType: N3
+            endpoints:
+              - 172.16.3.206
+            networkInstance: internet
+          - interfaceType: N9
+            endpoints:
+              - 172.16.3.206
+            networkInstance: internet
+      UPF7:
+        type: UPF
+        node_id: 172.16.4.207
+        sNssaiUpfInfos:
+          - sNssai:
+              sst: 1
+              sd: 010203
+            dnnUpfInfoList:
+              - dnn: internet
+        interfaces:
+          - interfaceType: N3
+            endpoints:
+              - 172.16.3.207
+            networkInstance: internet
+          - interfaceType: N9
+            endpoints:
+              - 172.16.3.207
+            networkInstance: internet
+        
+      UPF8:
+        type: UPF
+        node_id: 172.16.4.208
+        sNssaiUpfInfos:
+          - sNssai:
+              sst: 1
+              sd: 010203
+            dnnUpfInfoList:
+              - dnn: internet
+        interfaces:
+          - interfaceType: N3
+            endpoints:
+              - 172.16.3.208
+            networkInstance: internet
+          - interfaceType: N9
+            endpoints:
+              - 172.16.3.208
+            networkInstance: internet
+
+      UPF9:
+        type: UPF
+        node_id: 172.16.4.209
+        sNssaiUpfInfos:
+          - sNssai:
+              sst: 1
+              sd: 010203
+            dnnUpfInfoList:
+              - dnn: internet
+        interfaces:
+          - interfaceType: N3
+            endpoints:
+              - 172.16.3.209
+            networkInstance: internet
+          - interfaceType: N9
+            endpoints:
+              - 172.16.3.209
+            networkInstance: internet
+      
+      UPF10:
+        type: UPF
+        node_id: 172.16.4.210
+        sNssaiUpfInfos:
+          - sNssai:
+              sst: 1
+              sd: 010203
+            dnnUpfInfoList:
+              - dnn: internet
+        interfaces:
+          - interfaceType: N3
+            endpoints:
+              - 172.16.3.210
+            networkInstance: internet
+          - interfaceType: N9
+            endpoints:
+              - 172.16.3.210
+            networkInstance: internet
+
+      UPF11:
+        type: UPF
+        node_id: 172.16.4.211
+        sNssaiUpfInfos:
+          - sNssai:
+              sst: 1
+              sd: 010203
+            dnnUpfInfoList:
+              - dnn: internet
+        interfaces:
+          - interfaceType: N3
+            endpoints:
+              - 172.16.3.211
+            networkInstance: internet
+          - interfaceType: N9
+            endpoints:
+              - 172.16.3.211
+            networkInstance: internet
+
+      UPF12:
+        type: UPF
+        node_id: 172.16.4.212
+        sNssaiUpfInfos:
+          - sNssai:
+              sst: 1
+              sd: 010203
+            dnnUpfInfoList:
+              - dnn: internet
+                pools:
+                  - cidr: 60.60.0.0/24
+        interfaces:
+          - interfaceType: N3
+            endpoints:
+              - 172.16.3.212
+            networkInstance: internet
+          - interfaceType: N9
+            endpoints:
+              - 172.16.3.212
+            networkInstance: internet
+            
+    links: # the topology graph of userplane, A and B represent the two nodes of each link
+      - A: gNB
+        B: UPF1
+      - A: UPF1
+        B: UPF2
+      - A: UPF1
+        B: UPF3
+      - A: UPF2
+        B: UPF3
+      - A: UPF2
+        B: UPF5
+      - A: UPF3
+        B: UPF4
+      - A: UPF3
+        B: UPF6
+      - A: UPF4
+        B: UPF9
+      - A: UPF5
+        B: UPF6
+      - A: UPF5
+        B: UPF8
+      - A: UPF5
+        B: UPF7
+      - A: UPF6
+        B: UPF10
+      - A: UPF6
+        B: UPF11
+      - A: UPF7
+        B: UPF9
+      - A: UPF8
+        B: UPF10
+      - A: UPF9
+        B: UPF12
+      - A: UPF10
+        B: UPF12
+      - A: UPF11
+        B: UPF12
+  nrfUri: http://nrf:8000 # a valid URI of NRF
+  locality: area1 # Name of the location where a set of AMF, SMF and UPFs are located
+  loadBalancerAddr: 172.16.4.120:2025
+  loadBalancerType: 4 # 4 for loadbalancer 1 for RR 2 for Shortest
+  modifyFrequency:  10 #
+  ulcl: false
+
+# the kind of log output
+  # debugLevel: how detailed to output, value: trace, debug, info, warn, error, fatal, panic
+  # ReportCaller: enable the caller report or not, value: true or false
+logger:
+  SMF:
+    debugLevel: debug
+    ReportCaller: false
+  NAS:
+    debugLevel: info
+    ReportCaller: false
+  NGAP:
+    debugLevel: info
+    ReportCaller: false
+  Aper:
+    debugLevel: info
+    ReportCaller: false
+  PathUtil:
+    debugLevel: info
+    ReportCaller: false
+  OpenApi:
+    debugLevel: info
+    ReportCaller: false
+  PFCP:
+    debugLevel: info
+    ReportCaller: false

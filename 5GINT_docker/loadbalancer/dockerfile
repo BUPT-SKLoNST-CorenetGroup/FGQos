@@ -1,0 +1,37 @@
+FROM golang:1.14.14 as builder
+
+LABEL maintainer="Lu Xue"
+
+ENV DEBIAN_FRONTEND noninteractive
+
+# Install dependencies
+RUN apt-get update \
+    && apt-get -y install libtool pkg-config libyaml-dev
+
+# Clean apt cache
+RUN apt-get clean
+
+# Get Free5GC
+RUN cd $GOPATH/src \
+    && git clone -b dev https://accel629_2TB:exds629*@codeup.aliyun.com/621f7ccfb7d3d5be7998379f/LoadBalancer.git
+
+# set go proxy
+RUN go env -w GO111MODULE=on
+RUN go env -w GOPROXY=https://goproxy.cn,direct
+
+# Build LoadBalancer
+RUN cd $GOPATH/src/LoadBalancer \
+    && go build -o bin/balancer -x src/load_balancer/balancer.go
+
+# Intstall python for the script
+FROM python:3.8
+
+# Install package
+RUN pip install --no-cache-dir networkx numpy tqdm docker
+
+WORKDIR /loadbalancer
+RUN mkdir -p config/
+RUN mkdir -p support/TLS/
+
+# Copy executables
+COPY --from=builder /go/src/LoadBalancer/bin/* ./
